@@ -3,134 +3,269 @@
 <head>
 <meta charset="utf-8">
 <title>Caliburn Club | Premium Gym in Vyttila, Kochi</title>
-<meta name="claude:search" content="Website for Caliburn Club, a premium gym in Vyttila, Kochi. Shows launch prices with a countdown to a real end date, gym and couple memberships, personal, semi-private and group training, location and a join form with online payment links. Dark chrome and ember look, like a boutique fitness studio.">
+<meta name="claude:search" content="Website for Caliburn Club, a premium gym in Vyttila, Kochi. Bold black design with neon aqua and fire orange accents and animated hero. Shows launch prices with a real countdown, gym, couple and training plans, and pays by UPI with a QR code and UPI ID, then shows an entry pass to show at the gym.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:ital,wght@0,800;0,900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#080b10">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-:root{--bg:#16151a;--panel:#1f1e25;--line:#34323d;--chrome:#e4e7ec;--mute:#a4a2b0;--ember:#ff5a1f;--ember-d:#d94410;color-scheme:dark;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16151a;--chrome:#e4e7ec}}
-:root[data-theme="dark"]{--bg:#16151a}
+:root{--bg:#080b10;--panel:#111823;--panel2:#18222f;--line:#243244;--ink:#f4f7fa;--mute:#a3b2c3;--aqua:#34e8d2;--soft:#7dd3cf;--fire:#ff5a1f;--fire2:#ff8a3d;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080b10;--ink:#f4f7fa}}
+:root[data-theme="dark"]{--bg:#080b10}
 *,*::before,*::after{box-sizing:inherit}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--chrome);font:400 17px/1.6 Manrope,system-ui,sans-serif}
-h1,h2,h3{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-style:italic;font-weight:900;margin:0;line-height:.95;letter-spacing:.01em}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.65 Manrope,system-ui,sans-serif;padding-bottom:140px;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:Sora,Manrope,system-ui,sans-serif;font-weight:800;margin:0;line-height:1.05;letter-spacing:-.02em}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-section{padding:72px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(38px,6vw,60px);margin-bottom:20px}
-p{max-width:62ch;margin:0 0 14px;color:var(--mute)}
-.btn{display:inline-block;background:var(--ember);color:#fff;font:700 17px Manrope,sans-serif;padding:14px 28px;border:0;border-radius:3px;cursor:pointer;text-decoration:none;transform:skewX(-8deg)}
-.btn:hover{background:var(--ember-d)}
-.btn.alt{background:transparent;border:2px solid var(--ember);color:var(--ember)}
-.btn.sm{padding:11px 20px;font-size:15px}
-:focus-visible{outline:3px solid var(--chrome);outline-offset:3px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
-nav b{font:italic 900 26px "Big Shoulders Display",Impact,sans-serif;letter-spacing:.04em}
-.links{display:flex;gap:20px;align-items:center}.links a{text-decoration:none;font-size:15px;font-weight:500}
-nav a.j{font-weight:700;color:var(--ember)}
-@media (max-width:560px){.links{gap:12px}.links a{font-size:14px}nav b{font-size:22px}}
-.banner{background:var(--ember);color:#fff;font-weight:700;text-align:center;padding:10px 16px;font-size:15px}
-.hero{padding:50px 0 80px;border:0}
-.hero h1{font-size:clamp(92px,23vw,250px);background:linear-gradient(180deg,#fff 10%,#9aa0ab 48%,#f1f3f6 52%,#6d7280 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}
-.hero h1 i{font-style:inherit;-webkit-text-fill-color:var(--ember);color:var(--ember)}
-.bar{height:10px;max-width:520px;margin:10px 0 26px;background:linear-gradient(90deg,var(--ember) 0 14%,transparent 14% 18%,var(--chrome) 18% 82%,transparent 82% 86%,var(--ember) 86%)}
-.hero p{font-size:21px;color:var(--chrome)}
-.clock{display:flex;gap:10px;margin:10px 0 24px;flex-wrap:wrap}
-.clock div{background:var(--panel);border:1px solid var(--line);padding:10px 14px;min-width:72px;text-align:center}
-.clock b{display:block;font:italic 900 36px "Big Shoulders Display",Impact,sans-serif}
-.clock span{font-size:13px;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:24px}
-.cell{background:var(--panel);border-left:4px solid var(--ember);padding:20px 22px}
-.cell h3{font-size:30px;margin-bottom:8px}
-.cell p{margin:0;font-size:16px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
-.tab{font:700 16px Manrope,sans-serif;padding:11px 20px;background:var(--panel);color:var(--chrome);border:1px solid var(--line);cursor:pointer;border-radius:3px}
-.tab[aria-selected=true]{background:var(--ember);border-color:var(--ember);color:#fff}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.plan{background:var(--panel);padding:24px;border:1px solid var(--line);display:flex;flex-direction:column}
-.plan h3{font-size:34px}
-.plan small{color:var(--mute)}
-.price{font:italic 900 42px "Big Shoulders Display",Impact,sans-serif;margin:14px 0 2px}
-.price s{color:var(--mute);font-size:24px;font-weight:800;margin-right:8px}
-.save{color:var(--ember);font-weight:700;font-size:15px}
-.plan .full{margin:12px 0;color:var(--chrome);font-size:15px}
-.plan .btn{margin-top:auto;align-self:flex-start}
-form{background:var(--panel);padding:28px;border:1px solid var(--line);max-width:640px}
-label,legend{display:block;font-weight:700;margin:16px 0 6px}
+p{margin:0 0 14px;color:var(--mute);max-width:60ch}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;position:relative}
+h2{font-size:clamp(32px,8vw,54px);margin-bottom:14px;text-transform:uppercase}
+.eyebrow{font-weight:800;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua);margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;background:linear-gradient(135deg,var(--fire),var(--fire2));color:#0b0f14;font:800 17px Manrope,sans-serif;border:0;border-radius:14px;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .25s;text-align:center}
+.btn:hover{box-shadow:0 0 0 4px rgba(255,90,31,.25),0 10px 30px rgba(255,90,31,.35)}
+.btn:active{transform:scale(.97)}
+.btn.pulse{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 7px rgba(255,90,31,.22),0 10px 34px rgba(255,90,31,.45)}}
+.btn.ghost{background:transparent;color:var(--aqua);border:2px solid var(--aqua)}
+.btn.ghost:hover{box-shadow:0 0 0 4px rgba(52,232,210,.2)}
+.btn.sm{min-height:46px;font-size:15px;padding:0 16px}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(120% 80% at 80% 0%,#10303a 0%,var(--bg) 60%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;animation:float 12s ease-in-out infinite}
+.b1{width:320px;height:320px;background:var(--aqua);top:-80px;right:-90px;opacity:.38}
+.b2{width:280px;height:280px;background:var(--fire);bottom:90px;left:-110px;opacity:.3;animation-delay:-5s}
+@keyframes float{50%{transform:translate(30px,-34px) scale(1.12)}}
+.slash{position:absolute;top:-10%;bottom:-10%;width:90px;left:-30%;background:linear-gradient(90deg,transparent,rgba(52,232,210,.35),transparent);transform:skewX(-20deg);animation:sweep 6.5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%{left:-30%}45%,100%{left:130%}}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;position:relative;z-index:2}
+nav b{font:800 20px Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.links{display:flex;gap:18px}.links a{text-decoration:none;font-weight:700;font-size:15px;color:var(--mute)}
+@media (max-width:520px){.links a:nth-child(2){display:none}}
+.hero .wrap{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;width:100%}
+.hero-body{margin:auto 0;padding:24px 0 48px}
+.hero h1{font-size:clamp(58px,17vw,138px);text-transform:uppercase;line-height:.9;margin:8px 0 18px}
+.hero h1 .l2{display:block;color:transparent;-webkit-text-stroke:2px var(--aqua)}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--fire),var(--fire2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(20px,5vw,26px);color:var(--ink);font-weight:700;max-width:22ch;margin-bottom:22px}
+.clockhead{font-weight:800;margin:6px 0 10px;color:var(--fire2)}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin-bottom:26px}
+.clock div{background:rgba(17,24,35,.85);border:1px solid var(--line);border-radius:16px;padding:12px 4px;text-align:center;box-shadow:inset 0 0 0 1px rgba(52,232,210,.08)}
+.clock b{display:block;font:800 32px Sora,sans-serif;color:var(--aqua)}
+.clock span{font-size:12px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.15)}}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.in-up{opacity:0;transform:translateY(26px);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+/* marquee */
+.mq{overflow:hidden;background:linear-gradient(90deg,var(--fire),var(--fire2));color:#0b0f14;font:800 14px Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:12px 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 26s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 10px;text-align:center}
+.stat b{display:block;font:800 clamp(26px,7vw,40px) Sora,sans-serif;color:var(--aqua)}
+.stat span{font-size:13px;color:var(--mute);font-weight:700}
+/* cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}
+.card h3{font-size:24px;margin-bottom:8px}
+.card p{margin:0;font-size:16px}
+.tag{display:inline-block;background:rgba(52,232,210,.14);color:var(--aqua);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.snap{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 12px;margin:20px -20px 0;scrollbar-width:none}
+.snap::-webkit-scrollbar{display:none}
+.snap>.card{flex:0 0 82%;scroll-snap-align:center}
+@media (min-width:760px){.snap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));overflow:visible;margin:20px 0 0;padding:0}.snap>.card{flex:none}}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:5px;margin:22px 0}
+.tab{font:800 15px Manrope,sans-serif;min-height:48px;border:0;border-radius:12px;background:transparent;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}
+.tab[aria-selected=true]{background:var(--aqua);color:#0b0f14}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.plan{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
+.plan:hover{transform:translateY(-4px);border-color:var(--aqua);box-shadow:0 14px 40px rgba(52,232,210,.12)}
+.plan.best{border:2px solid var(--fire);box-shadow:0 0 36px rgba(255,90,31,.2)}
+.plan h3{font-size:28px;text-transform:uppercase}
+.plan small{color:var(--mute);font-weight:700}
+.badge{position:absolute;top:-13px;right:18px;background:linear-gradient(135deg,var(--fire),var(--fire2));color:#0b0f14;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.price{display:flex;align-items:baseline;gap:10px;margin:14px 0 2px;flex-wrap:wrap}
+.amt{font:800 44px Sora,sans-serif;letter-spacing:-.03em}
+.price s{color:var(--mute);font-weight:700}
+.per{color:var(--mute);font-weight:700;font-size:15px}
+.save{display:inline-block;align-self:flex-start;margin:10px 0 16px;background:rgba(255,90,31,.15);color:var(--fire2);font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px}
+.plan .btn{width:100%}
+.plan .btn+.btn{margin-top:10px}
+.plan p{margin:12px 0 18px}
+.plan .sp{flex:1}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.feat div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700;font-size:15px}
+.feat div::before{content:"\2713";color:var(--aqua);margin-right:8px;font-weight:800}
+@media (max-width:420px){.feat{grid-template-columns:1fr}}
+.alink{color:var(--aqua);font-weight:800}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0 18px;margin-bottom:10px;max-width:720px}
+summary{cursor:pointer;font-weight:800;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--aqua);font-size:24px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 16px}
+footer{padding:30px 0 10px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+/* dock */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(520px,calc(100% - 20px));background:rgba(17,24,35,.94);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:10px 12px 12px;box-shadow:0 10px 36px rgba(0,0,0,.6);z-index:30}
+.dock .note{text-align:center;font-weight:800;font-size:13px;color:var(--fire2);margin-bottom:8px}
+.dock .row{display:flex;gap:10px}
+.dock .btn{flex:1;min-height:48px;padding:0 12px;font-size:16px}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sh-bg{position:absolute;inset:0;background:rgba(3,6,10,.78);backdrop-filter:blur(6px)}
+.sh-box{position:relative;width:100%;max-width:520px;max-height:94vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:26px 26px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px));animation:slide .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{transform:translateY(60px);opacity:0}}
+@media (min-width:700px){.sheet{align-items:center}.sh-box{border-radius:26px}}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--panel2);color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+.ind{display:flex;gap:6px;margin:0 56px 18px 0}
+.ind i{flex:1;height:5px;border-radius:5px;background:var(--line)}
+.ind i.on{background:var(--aqua)}
+.sh-box h3{font-size:26px;margin-bottom:6px}
+label,legend{display:block;font-weight:800;margin:16px 0 8px;font-size:15px}
 fieldset{border:0;padding:0;margin:0}
-input[type=text],input[type=tel],select{width:100%;padding:13px;background:var(--bg);color:var(--chrome);border:1px solid var(--line);border-radius:3px;font:inherit}
-.radio{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:400;color:var(--chrome)}
-.radio input{margin-top:6px;accent-color:var(--ember)}
-.sum{margin:20px 0;padding:14px;border:1px dashed var(--ember);color:var(--chrome)}
-.err{color:#ff8a6b;min-height:1.4em;margin:8px 0}
-.acts{display:flex;gap:14px;flex-wrap:wrap}
-details{border-top:1px solid var(--line);padding:16px 0;max-width:720px}summary{cursor:pointer;font-weight:700}details p{margin:10px 0 0}
-footer{padding:36px 0;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
-.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ember);color:#fff;font-weight:700;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.45);z-index:20}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+input[type=text],input[type=tel],select{width:100%;min-height:54px;padding:0 16px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;font:500 16px Manrope,sans-serif}
+input[type=text]:focus,input[type=tel]:focus,select:focus{border-color:var(--aqua);outline:0}
+.radio{display:flex;gap:12px;align-items:center;margin:8px 0;padding:14px;border:2px solid var(--line);border-radius:14px;font-weight:700;cursor:pointer}
+.radio input{width:20px;height:20px;accent-color:var(--aqua)}
+.sum{margin:18px 0 6px;padding:14px;background:rgba(52,232,210,.1);border:1px solid rgba(52,232,210,.3);border-radius:14px;font-weight:700;font-size:15px}
+.err{color:#ff8a6b;min-height:1.4em;font-weight:700;margin:6px 0}
+.big{font:800 52px Sora,sans-serif;color:var(--aqua);margin:6px 0 0}
+.ref{display:inline-block;background:var(--bg);border:1px dashed var(--fire2);border-radius:10px;padding:4px 12px;font:800 15px Sora,sans-serif;letter-spacing:.06em;color:var(--fire2)}
+.qrbox{display:flex;flex-direction:column;align-items:center;margin:16px 0}
+#qr{background:#fff;padding:12px;border-radius:16px;line-height:0}
+#qr img,#qr canvas{max-width:100%}
+.upi{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 16px;margin:10px 0}
+.upi code{flex:1;font:800 16px Sora,sans-serif;word-break:break-all}
+.hint{font-size:14px;margin:8px 0}
+.stack{display:grid;gap:10px;margin-top:14px}
+.pass{background:linear-gradient(145deg,#0f3a40,#111823 60%);border:2px solid var(--aqua);border-radius:22px;padding:20px;position:relative;overflow:hidden;animation:pass .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes pass{from{transform:scale(.9) rotate(-2deg);opacity:0}}
+.pass h4{margin:0;font:800 14px Sora,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua)}
+.pass .nm{font:800 28px Sora,sans-serif;margin:6px 0}
+.pass dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;font-size:15px}
+.pass dt{color:var(--mute);font-weight:700}.pass dd{margin:0;font-weight:800}
+.chk{width:64px;height:64px;margin:0 auto 12px;display:block}
+.chk circle,.chk path{fill:none;stroke:var(--aqua);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:160;stroke-dashoffset:160;animation:draw .8s .1s forwards}
+.chk path{animation-delay:.5s;stroke-dasharray:50;stroke-dashoffset:50}
+@keyframes draw{to{stroke-dashoffset:0}}
+.cf{position:absolute;top:30%;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:conf 1.6s ease-out forwards}
+@keyframes conf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.blob,.slash,.mq div,.btn.pulse,.pop,.cf,.in-up,.sh-box,.pass{animation:none}.in-up{opacity:1;transform:none}.js .rv{opacity:1;transform:none;transition:none}.chk circle,.chk path{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
-<div class="banner" id="banner"></div>
-<div class="wrap">
-<nav><b>CALIBURN</b><div class="links"><a href="#plans">Plans</a><a href="#inside">The club</a><a href="#faq">FAQ</a><a class="j" href="#join">Join</a></div></nav>
 <header class="hero">
-<h1>Cali<i>burn</i></h1>
-<div class="bar" aria-hidden="true"></div>
-<p>An exclusive training club for people who show up and put in the work. Burn calories. Build the rest.</p>
-<div id="clockWrap">
-<p style="margin:0;color:var(--chrome);font-weight:700" id="clockLabel"></p>
+<span class="blob b1"></span><span class="blob b2"></span><span class="slash"></span>
+<div class="wrap">
+<nav><b>Caliburn</b><div class="links"><a href="#plans">Plans</a><a href="#club">The club</a><a href="#faq">FAQ</a></div></nav>
+<div class="hero-body">
+<p class="eyebrow in-up">Premium gym · Vyttila, Kochi</p>
+<h1 class="in-up" style="animation-delay:.1s"><em>Caliburn</em><span class="l2">Club</span></h1>
+<p class="lead in-up" style="animation-delay:.25s">Draw your strength. Burn calories. Build the rest.</p>
+<div id="clockWrap" class="in-up" style="animation-delay:.4s">
+<div class="clockhead" id="clockLabel"></div>
 <div class="clock" id="clock" role="timer" aria-live="off"></div>
 </div>
-<a class="btn" href="#plans">See plans and prices</a>
-</header>
+<div class="cta in-up" style="animation-delay:.55s"><a class="btn pulse" href="#plans">Pick a plan and pay</a><a class="btn ghost" href="#club">See the club</a></div>
 </div>
+</div>
+</header>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
-<section id="offers"><div class="wrap">
-<h2>Offers</h2>
-<div class="grid" id="offerList"></div>
+<main>
+<section><div class="wrap">
+<div class="stats">
+<div class="stat rv"><b data-count="2500" data-fmt="1">0</b><span>sq ft of floor</span></div>
+<div class="stat rv"><b data-count="2">0</b><span>sessions a day</span></div>
+<div class="stat rv" id="statOff"><b data-count="15" data-suf="%">0</b><span>launch discount</span></div>
+</div>
+</div></section>
+
+<section id="offers" style="padding-top:10px"><div class="wrap">
+<p class="eyebrow rv">Offers</p>
+<h2 class="rv">Join now, pay less</h2>
+<div class="snap" id="offerList"></div>
 </div></section>
 
 <section id="plans"><div class="wrap">
-<h2>Plans and pricing</h2>
-<p>Pick a plan, pay online and walk in ready to train. Prices are in rupees.</p>
+<p class="eyebrow rv">Plans</p>
+<h2 class="rv">Choose your plan</h2>
+<p class="rv">Tap a price, pay by UPI and show your entry pass at the gym. All prices are in rupees.</p>
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" data-t="gym" aria-selected="true">Gym</button>
 <button class="tab" role="tab" data-t="couple" aria-selected="false">Couple</button>
-<button class="tab" role="tab" data-t="train" aria-selected="false">Training and family</button>
+<button class="tab" role="tab" data-t="train" aria-selected="false">Training</button>
 </div>
 <div class="plans" id="planList"></div>
 </div></section>
 
-<section id="inside"><div class="wrap">
-<h2>The club</h2>
-<p>About 2,000 sq ft on the first floor, laid out so you spend your time training, not waiting. Every muscle group has more than one machine to work on when one is busy.</p>
-<div class="grid">
-<div class="cell"><h3>Cardio</h3><p>Treadmills, spin bike and rower.</p></div>
-<div class="cell"><h3>Strength</h3><p>Pec fly, lat pulldown, leg press, hack squat, leg extension and leg curl.</p></div>
-<div class="cell"><h3>Free weights</h3><p>Smith machine and squat rack.</p></div>
-<div class="cell"><h3>Functional</h3><p>Functional trainer and a warm-up area.</p></div>
-<div class="cell"><h3>Two sessions daily</h3><p>5:30 AM to 11 AM and 4:30 PM to 10 PM.</p></div>
-<div class="cell"><h3>Comfort</h3><p>Changing rooms, toilets and bike parking at the building.</p></div>
+<section id="club"><div class="wrap">
+<p class="eyebrow rv">The club</p>
+<h2 class="rv">Built for the work</h2>
+<p class="rv">A first-floor club laid out so you spend your time training, not waiting. Every muscle group has more than one machine to work on when one is busy.</p>
+<div class="feat rv">
+<div>Treadmills, spin bike, rower</div><div>Pec fly and lat pulldown</div>
+<div>Leg press and hack squat</div><div>Leg extension and leg curl</div>
+<div>Smith machine and squat rack</div><div>Functional trainer</div>
+<div>Warm-up area</div><div>Changing rooms</div>
+<div>Bike parking</div><div>5:30 to 11 AM, 4:30 to 10 PM</div>
 </div>
-<div class="cell" style="margin-top:18px">
+<div class="card rv" style="margin-top:18px">
 <h3>Find us</h3>
 <p>First floor, Tokach Crossroad, Janada Road, Vyttila, Kochi.</p>
-<p style="margin:10px 0 0"><a href="https://www.google.com/maps/search/?api=1&query=Tokach+Crossroad+Janada+Road+Vyttila+Kochi" target="_blank" rel="noopener" style="color:var(--ember);font-weight:700">Open in Google Maps</a></p>
+<p style="margin-top:10px"><a class="alink" href="https://www.google.com/maps/search/?api=1&query=Tokach+Crossroad+Janada+Road+Vyttila+Kochi" target="_blank" rel="noopener">Open in Google Maps</a></p>
+<p style="margin-top:10px">Want to see the club first? <a class="alink" id="tourLink" href="#" target="_blank" rel="noopener">Ask for a video walkthrough on WhatsApp.</a></p>
 </div>
-<p style="margin-top:18px">Want to see the club before you pay? <a href="#" id="tourLink" target="_blank" rel="noopener" style="color:var(--ember);font-weight:700">Ask us for a video walkthrough on WhatsApp.</a></p>
 </div></section>
 
-<section id="join"><div class="wrap">
-<h2>Join Caliburn</h2>
-<p>Choose your plan, then pay online or send your request on WhatsApp.</p>
-<form id="joinForm" novalidate>
+<section id="faq"><div class="wrap">
+<p class="eyebrow rv">FAQ</p>
+<h2 class="rv">Questions</h2>
+<details class="rv"><summary>How does UPI payment work?</summary><p>Pick a plan, enter your name and number, and pay the exact amount to our UPI ID using the QR code or the Pay button. Then tap "I have paid" to get your entry pass.</p></details>
+<details class="rv"><summary>What do I show at the gym?</summary><p>Show your entry pass and your payment screenshot at the front desk. Our team checks the payment in our UPI app and activates your plan.</p></details>
+<details class="rv"><summary>Is the entry pass proof of payment?</summary><p>No. The pass is only your booking. Your plan starts once our team confirms the payment.</p></details>
+<details class="rv"><summary>What does the launch price include?</summary><p>Every gym and couple plan is 15% off until the date on the countdown. After that date the page shows the regular prices.</p></details>
+<details class="rv"><summary>What do new members get?</summary><p>A free fitness assessment and one intro session with a trainer.</p></details>
+<details class="rv"><summary>What do existing members get?</summary><p>Renew before your plan ends and get 7 extra days on quarterly, half-yearly and yearly plans, on top of the listed price.</p></details>
+<details class="rv"><summary>What does pay in full mean?</summary><p>Pay for the whole plan at once and get a lower price on quarterly, half-yearly and yearly plans.</p></details>
+<details class="rv"><summary>When are you open?</summary><p>5:30 AM to 11 AM and 4:30 PM to 10 PM, every day.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<b style="color:var(--ink)">Caliburn Club</b><br>
+First floor, Tokach Crossroad, Janada Road, Vyttila, Kochi<br>
+Open daily, 5:30 AM to 11 AM and 4:30 PM to 10 PM
+</div></footer>
+
+<div class="dock">
+<div class="note" id="dockNote"></div>
+<div class="row"><a class="btn pulse" href="#plans">Pay and join</a><a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener" aria-label="Chat with Caliburn Club on WhatsApp">WhatsApp</a></div>
+</div>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shTitle">
+<div class="sh-bg" data-close></div>
+<div class="sh-box">
+<button class="x" type="button" data-close aria-label="Close">&times;</button>
+<div class="ind"><i></i><i></i><i></i></div>
+
+<div id="stepA">
+<h3 id="shTitle">Your details</h3>
+<p class="hint">Takes a few seconds. Then you pay by UPI.</p>
 <label for="name">Full name</label>
-<input id="name" type="text" autocomplete="name" required>
+<input id="name" type="text" autocomplete="name">
 <label for="phone">Phone number</label>
-<input id="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+<input id="phone" type="tel" autocomplete="tel" inputmode="tel">
 <label for="plan">Plan</label>
 <select id="plan"></select>
 <fieldset>
@@ -140,45 +275,65 @@ footer{padding:36px 0;border-top:1px solid var(--line);color:var(--mute);font-si
 </fieldset>
 <div class="sum" id="sum" aria-live="polite"></div>
 <div class="err" id="err" role="alert"></div>
-<div class="acts">
-<a class="btn" id="payNow" href="#" target="_blank" rel="noopener" hidden>Pay now</a>
-<button class="btn alt" type="submit">Send request on WhatsApp</button>
+<button class="btn" id="toPay" type="button" style="width:100%">Continue to pay</button>
 </div>
-</form>
-</div></section>
 
-<section id="faq"><div class="wrap">
-<h2>Questions</h2>
-<details><summary>What does the launch price include?</summary><p>Every gym and couple plan is 15% off until the date on the countdown. After that date the page shows the regular prices.</p></details>
-<details><summary>What do new members get?</summary><p>A free fitness assessment and one intro session with a trainer.</p></details>
-<details><summary>What do existing members get?</summary><p>Renew before your plan ends and get 7 extra days on quarterly, half-yearly and yearly plans, on top of the listed price.</p></details>
-<details><summary>What does pay in full mean?</summary><p>Pay for the whole plan at once and get a lower price on quarterly, half-yearly and yearly plans.</p></details>
-<details><summary>Can I see the club first?</summary><p>Yes. Walk in during opening hours, or ask for a video walkthrough on WhatsApp.</p></details>
-<details><summary>When are you open?</summary><p>5:30 AM to 11 AM and 4:30 PM to 10 PM, every day.</p></details>
-<details><summary>Is there parking?</summary><p>Yes, there is bike parking at the building.</p></details>
-</div></section>
+<div id="stepB" hidden>
+<h3>Pay by UPI</h3>
+<div class="big" id="payAmt"></div>
+<p class="hint" id="payPlan" style="margin:0"></p>
+<p class="hint">Reference: <span class="ref" id="refA"></span></p>
+<div class="stack">
+<a class="btn" id="upiBtn" href="#">Open my UPI app and pay</a>
+</div>
+<div class="upi"><code id="upiId"></code><button class="btn sm ghost" type="button" id="copyUpi">Copy</button></div>
+<div class="qrbox" id="qrWrap"><div id="qr"></div><p class="hint" style="text-align:center">On a computer, or paying from another phone? Scan this QR code with any UPI app.</p></div>
+<p class="hint">Pay the exact amount shown. Add the reference in the payment note if your app allows it.</p>
+<div class="stack">
+<button class="btn" id="paid" type="button">I have paid</button>
+<button class="btn ghost" id="back" type="button">Back</button>
+</div>
+</div>
 
-<footer><div class="wrap">
-<b>Caliburn Club</b><br>
-First floor, Tokach Crossroad, Janada Road, Vyttila, Kochi<br>
-Open daily, 5:30 AM to 11 AM and 4:30 PM to 10 PM
-</div></footer>
-
-<a class="wa" id="wa" href="#join" target="_blank" rel="noopener" aria-label="Chat with Caliburn Club on WhatsApp">WhatsApp us</a>
+<div id="stepC" hidden>
+<svg class="chk" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><path d="M20 33l9 9 16-18"/></svg>
+<h3 style="text-align:center">You are in</h3>
+<p class="hint" style="text-align:center">Show this pass and your payment screenshot at the front desk.</p>
+<div class="pass" id="pass">
+<h4>Caliburn Club entry pass</h4>
+<div class="nm" id="pName"></div>
+<dl>
+<dt>Plan</dt><dd id="pPlan"></dd>
+<dt>Amount</dt><dd id="pAmt"></dd>
+<dt>Reference</dt><dd id="pRef"></dd>
+<dt>Phone</dt><dd id="pPhone"></dd>
+<dt>Booked</dt><dd id="pTime"></dd>
+<dt>Status</dt><dd>Waiting for payment check at the desk</dd>
+</dl>
+</div>
+<div class="stack">
+<a class="btn" id="sendShot" href="#" target="_blank" rel="noopener">Send payment screenshot on WhatsApp</a>
+<button class="btn ghost" type="button" data-close>Done</button>
+</div>
+<p class="hint" style="margin-top:12px">Take a screenshot of this pass to keep it on your phone.</p>
+</div>
+</div>
+</div>
 
 <script>
 /* ===== EDIT HERE ===== */
 var END=new Date("2026-12-31T23:59:59+05:30").getTime(); /* real end of launch price; after this the page shows regular prices */
-var WHATSAPP="919778339680";                              /* country code + number, no + or spaces */
-var PAY={};   /* online payment links by plan key, e.g. {"gym-q":"https://rzp.io/l/xxxx","gym-q-full":"https://rzp.io/l/yyyy"} */
-var FESTIVE={on:false,title:"Festive offer",text:"Add your festive offer details here."}; /* set on:true when a festive offer is running */
+var WHATSAPP="919778339680";            /* country code + number, no + or spaces */
+var UPI_ID="indrajithvenu@oksbi";          /* your real UPI ID (VPA) */
+var UPI_NAME="Caliburn Club";           /* name shown in the UPI app */
+var FESTIVE={on:false,title:"Festive offer",text:"Add your festive offer details here."};
 var COUPLE_X=1.7;  /* couple plan price = single price x this */
-/* k=key, r=regular price, p=launch price, f=launch price if paid in full, fr=regular price if paid in full */
+/* k=key, mo=months, r=regular, p=launch price, f=launch price paid in full, fr=regular price paid in full */
 var GYM=[
- {k:"m",n:"Monthly",d:"1 month",r:2646,p:2249},
- {k:"q",n:"Quarterly",d:"3 months",r:5881,p:4999,f:4499,fr:5293},
- {k:"h",n:"Half-yearly",d:"6 months",r:9411,p:7999,f:7499,fr:8823},
- {k:"y",n:"Yearly",d:"12 months",r:15293,p:12999,f:11999,fr:14117}
+ {k:"m",n:"Monthly",d:"1 month",mo:1,r:2646,p:2249},
+ {k:"q",n:"Quarterly",d:"3 months",mo:3,r:5881,p:4999,f:4499,fr:5293},
+ {k:"h",n:"Half-yearly",d:"6 months",mo:6,r:9411,p:7999,f:7499,fr:8823},
+ {k:"y",n:"Yearly",d:"12 months",mo:12,r:15293,p:12999,f:11999,fr:14117}
 ];
 var TRAIN=[
  {n:"Personal training",t:"One trainer, one member, a plan built around your goal."},
@@ -192,107 +347,187 @@ var TRAIN=[
 function live(){return Date.now()<END}
 function inr(n){return "\u20B9"+Math.round(n).toLocaleString("en-IN")}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function $(id){return document.getElementById(id)}
 var OPTS=[];
-function addOpts(g,label,list,mult){
-  list.forEach(function(x){
+function addOpts(g,label,mult){
+  GYM.forEach(function(x){
     function mk(price,reg,suffix,k){
       var p=mult?Math.round(price*mult):price;
       var r=mult?Math.ceil(p/0.85):reg;
-      OPTS.push({key:g+"-"+k,g:g,label:label+" \u00B7 "+x.n+suffix,d:x.d,n:x.n,p:p,r:r});
+      OPTS.push({key:g+"-"+k,g:g,label:label+" \u00B7 "+x.n+suffix,d:x.d,mo:x.mo,p:p,r:r});
     }
     mk(x.p,x.r,"",x.k);
     if(x.f){mk(x.f,x.fr,", pay in full",x.k+"-full")}
   });
 }
-addOpts("gym","Gym",GYM,0);
-addOpts("couple","Couple",GYM,COUPLE_X);
+addOpts("gym","Gym",0);
+addOpts("couple","Couple",COUPLE_X);
 function find(k){for(var i=0;i<OPTS.length;i++){if(OPTS[i].key===k)return OPTS[i]}}
 function cost(o){return live()?o.p:o.r}
-
 function waLink(t){return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t)}
-var tab="gym";
-function renderPlans(){
-  var box=document.getElementById("planList");box.textContent="";
-  if(tab==="train"){
-    TRAIN.forEach(function(x){
-      var c=el("div","plan");c.appendChild(el("h3",0,x.n));
-      var p=el("p",0,x.t);p.style.margin="12px 0 16px";c.appendChild(p);
-      var a=el("a","btn sm","Get price on WhatsApp");a.href=waLink("Hi Caliburn Club, I want the price for: "+x.n);a.target="_blank";a.rel="noopener";c.appendChild(a);box.appendChild(c);
-    });
-    return;
-  }
-  GYM.forEach(function(x){
-    var o=find(tab+"-"+x.k),of=x.f?find(tab+"-"+x.k+"-full"):null;
-    var c=el("div","plan");c.appendChild(el("h3",0,x.n));c.appendChild(el("small",0,x.d+(tab==="couple"?" \u00B7 for two":"")));
-    var pr=el("div","price");
-    if(live()){pr.appendChild(el("s",0,inr(o.r)))}
-    pr.appendChild(document.createTextNode(inr(cost(o))));c.appendChild(pr);
-    if(live()){c.appendChild(el("div","save","Save "+inr(o.r-o.p)+" \u00B7 "+Math.round(100*(o.r-o.p)/o.r)+"% off"))}
-    if(of){c.appendChild(el("div","full","Pay in full: "+inr(cost(of))))}else{c.appendChild(el("div","full","\u00A0"))}
-    var b=el("button","btn sm","Choose plan");b.type="button";b.dataset.k=o.key;c.appendChild(b);box.appendChild(c);
+
+/* reveal + count up */
+var io=null,co=null;
+if("IntersectionObserver" in window){
+  io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);co.unobserve(e.target)}})},{threshold:.6});
+}
+function reveal(root){
+  root.querySelectorAll(".rv:not(.in)").forEach(function(n,i){
+    if(io){n.style.transitionDelay=Math.min(i*70,280)+"ms";io.observe(n)}else{n.classList.add("in")}
   });
 }
+function countUp(n){
+  var to=+n.dataset.count,suf=n.dataset.suf||"",fmt=n.dataset.fmt,t0=performance.now(),reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function show(v){n.textContent=(fmt?Math.round(v).toLocaleString("en-IN"):Math.round(v))+suf}
+  if(reduce){show(to);return}
+  (function step(t){var p=Math.min((t-t0)/1200,1);show(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(t0);
+}
+document.querySelectorAll("[data-count]").forEach(function(n){if(co)co.observe(n);else countUp(n)});
+
+/* marquee */
+function renderMarquee(){
+  var items=[];
+  if(live())items.push("15% off launch price");
+  items.push("Free fitness assessment for new members","Pay by UPI","5:30 to 11 AM and 4:30 to 10 PM","Vyttila, Kochi");
+  var s=items.join("  \u2022  ")+"  \u2022  ";
+  $("mq").textContent=s+s+s+s;
+}
+
+/* plans */
+var tab="gym";
+function renderPlans(){
+  var box=$("planList");box.textContent="";
+  if(tab==="train"){
+    TRAIN.forEach(function(x){
+      var c=el("article","plan rv");c.appendChild(el("h3",0,x.n));c.appendChild(el("p",0,x.t));c.appendChild(el("div","sp"));
+      var a=el("a","btn","Get price on WhatsApp");a.href=waLink("Hi Caliburn Club, I want the price for: "+x.n);a.target="_blank";a.rel="noopener";c.appendChild(a);box.appendChild(c);
+    });
+    reveal(box);return;
+  }
+  var couple=tab==="couple";
+  GYM.forEach(function(x){
+    var o=find(tab+"-"+x.k),of=x.f?find(tab+"-"+x.k+"-full"):null;
+    var c=el("article","plan rv"+(x.k==="y"?" best":""));
+    if(x.k==="y")c.appendChild(el("span","badge","Best value"));
+    c.appendChild(el("h3",0,x.n));c.appendChild(el("small",0,x.d+(couple?" \u00B7 for two":"")));
+    var pr=el("div","price");pr.appendChild(el("span","amt",inr(cost(o))));
+    if(live())pr.appendChild(el("s",0,inr(o.r)));
+    c.appendChild(pr);
+    c.appendChild(el("div","per","Just "+inr(cost(o)/(o.mo*30))+" a day"));
+    c.appendChild(live()?el("div","save","Save "+inr(o.r-o.p)+" \u00B7 "+Math.round(100*(o.r-o.p)/o.r)+"% off"):el("div","save","\u00A0"));
+    c.appendChild(el("div","sp"));
+    var b=el("button","btn","Pay "+inr(cost(o))+" now");b.type="button";b.dataset.k=o.key;c.appendChild(b);
+    if(of){var b2=el("button","btn ghost sm","Pay in full "+inr(cost(of))+" \u00B7 save "+inr(cost(o)-cost(of))+" more");b2.type="button";b2.dataset.k=of.key;c.appendChild(b2)}
+    box.appendChild(c);
+  });
+  reveal(box);
+}
+function renderOffers(){
+  var b=$("offerList");b.textContent="";
+  var L=[];
+  if(live())L.push(["Launch","15% off","Every gym and couple plan, until the countdown ends."]);
+  L.push(["New members","Free start","A fitness assessment and one intro session with a trainer."]);
+  L.push(["Existing members","7 bonus days","Renew before your plan ends on quarterly or longer plans."]);
+  if(FESTIVE.on)L.push(["Festive",FESTIVE.title,FESTIVE.text]);
+  L.forEach(function(x){var c=el("div","card");c.appendChild(el("span","tag",x[0]));c.appendChild(el("h3",0,x[1]));c.appendChild(el("p",0,x[2]));b.appendChild(c)});
+  $("statOff").hidden=!live();
+}
 function renderSelect(){
-  var s=document.getElementById("plan"),cur=s.value;s.textContent="";
+  var s=$("plan"),cur=s.value;s.textContent="";
   OPTS.forEach(function(o){var op=el("option",0,o.label+" ("+o.d+") "+inr(cost(o)));op.value=o.key;s.appendChild(op)});
   if(cur&&find(cur))s.value=cur;
 }
-function isNew(){return document.querySelector('input[name=mem]:checked').value==="new"}
-function perk(){return isNew()?"Includes a free fitness assessment and one intro session with a trainer.":"Renew before your plan ends to get 7 extra days on quarterly or longer plans."}
-function summary(){
-  var o=find(document.getElementById("plan").value);
-  document.getElementById("sum").textContent=o.label+": "+inr(cost(o))+(live()?" (launch price, regular "+inr(o.r)+"). ":". ")+perk();
-  var pay=PAY[o.key],a=document.getElementById("payNow");
-  if(pay&&/^https:\/\//.test(pay)){a.href=pay;a.hidden=false}else{a.hidden=true}
-}
-function renderOffers(){
-  var b=document.getElementById("offerList");b.textContent="";
-  var L=[];
-  if(live())L.push(["Launch price","15% off every gym and couple plan until the countdown ends."]);
-  L.push(["New members","A free fitness assessment and one intro session with a trainer."]);
-  L.push(["Existing members","Renew before your plan ends and get 7 extra days on quarterly, half-yearly and yearly plans."]);
-  if(FESTIVE.on)L.push([FESTIVE.title,FESTIVE.text]);
-  L.forEach(function(x){var c=el("div","cell");c.appendChild(el("h3",0,x[0]));c.appendChild(el("p",0,x[1]));b.appendChild(c)});
-}
+
+/* countdown */
 var dateStr=new Date(END).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kolkata"});
 var wasLive=live();
 function tick(){
   var t=END-Date.now();
   if(wasLive&&t<=0){wasLive=false;renderAll()}
-  var wrap=document.getElementById("clockWrap"),ban=document.getElementById("banner");
-  if(t<=0){wrap.hidden=true;ban.hidden=true;return}
-  wrap.hidden=false;ban.hidden=false;
-  var d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
-  var c=document.getElementById("clock");c.textContent="";
-  [[d,"days"],[h,"hours"],[m,"minutes"],[s,"seconds"]].forEach(function(x){var v=el("div");v.appendChild(el("b",0,String(x[0]).padStart(2,"0")));v.appendChild(el("span",0,x[1]));c.appendChild(v)});
-  document.getElementById("clockLabel").textContent="Launch price ends "+dateStr;
-  ban.textContent="Launch price: 15% off all plans until "+dateStr;
+  var wrap=$("clockWrap"),dock=$("dockNote");
+  if(t<=0){wrap.hidden=true;dock.hidden=true;return}
+  wrap.hidden=false;dock.hidden=false;
+  var v=[Math.floor(t/864e5),Math.floor(t%864e5/36e5),Math.floor(t%36e5/6e4),Math.floor(t%6e4/1e3)],nm=["days","hours","min","sec"];
+  var c=$("clock");
+  if(!c.children.length){nm.forEach(function(n){var d=el("div");d.appendChild(el("b",0,"00"));d.appendChild(el("span",0,n));c.appendChild(d)})}
+  v.forEach(function(x,i){var s=String(x).padStart(2,"0"),b=c.children[i].firstChild;if(b.textContent!==s){b.textContent=s;b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}});
+  $("clockLabel").textContent="Launch price ends "+dateStr;
+  dock.textContent="15% off ends in "+v[0]+"d "+v[1]+"h "+String(v[2]).padStart(2,"0")+"m";
 }
-function renderAll(){renderPlans();renderSelect();renderOffers();summary()}
-renderAll();tick();setInterval(tick,1000);
+function renderAll(){renderPlans();renderSelect();renderOffers();renderMarquee();summary()}
 
-document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
-  tab=t.dataset.t;document.querySelectorAll(".tab").forEach(function(x){x.setAttribute("aria-selected",x===t?"true":"false")});renderPlans();
-})});
-document.getElementById("planList").addEventListener("click",function(ev){
-  var b=ev.target.closest("button[data-k]");if(!b)return;
-  document.getElementById("plan").value=b.dataset.k;summary();
-  document.getElementById("join").scrollIntoView();
-});
-document.getElementById("plan").addEventListener("change",summary);
-document.querySelectorAll("input[name=mem]").forEach(function(r){r.addEventListener("change",summary)});
-document.getElementById("wa").href=waLink("Hi Caliburn Club, I have a question.");
-document.getElementById("tourLink").href=waLink("Hi Caliburn Club, can you send me a video walkthrough of the club?");
-document.getElementById("joinForm").addEventListener("submit",function(ev){
-  ev.preventDefault();
-  var n=document.getElementById("name").value.trim(),ph=document.getElementById("phone").value.trim(),err=document.getElementById("err");
+/* pay sheet */
+var S={ref:"",link:""};
+function isNew(){return document.querySelector('input[name=mem]:checked').value==="new"}
+function perk(){return isNew()?"Includes a free fitness assessment and one intro session with a trainer.":"Renew before your plan ends to get 7 extra days on quarterly or longer plans."}
+function summary(){
+  var o=find($("plan").value);if(!o)return;
+  $("sum").textContent=o.label+": "+inr(cost(o))+(live()?" (launch price, regular "+inr(o.r)+"). ":". ")+perk();
+}
+function step(n){
+  ["stepA","stepB","stepC"].forEach(function(id,i){$(id).hidden=i!==n});
+  document.querySelectorAll(".ind i").forEach(function(d,i){d.classList.toggle("on",i<=n)});
+  $("sheet").querySelector(".sh-box").scrollTop=0;
+}
+function openSheet(key){
+  $("plan").value=key;summary();$("err").textContent="";step(0);
+  $("sheet").hidden=false;document.body.classList.add("lock");
+  setTimeout(function(){$("name").focus({preventScroll:true})},120);
+}
+function closeSheet(){$("sheet").hidden=true;document.body.classList.remove("lock")}
+function mkRef(ph){return "CC-"+ph.replace(/\D/g,"").slice(-4)+"-"+(Math.floor(Math.random()*900)+100)}
+function toPay(){
+  var n=$("name").value.trim(),ph=$("phone").value.trim(),err=$("err");
   if(n.length<2){err.textContent="Enter your full name.";return}
   if(ph.replace(/\D/g,"").length<10){err.textContent="Enter a valid 10-digit phone number.";return}
   err.textContent="";
-  var o=find(document.getElementById("plan").value);
-  var msg="Hi Caliburn Club, I want to join.\nName: "+n+"\nPhone: "+ph+"\nPlan: "+o.label+" ("+o.d+")\nPrice: "+inr(cost(o))+"\nStatus: "+(isNew()?"New member":"Existing member renewing");
-  var a=document.createElement("a");a.href=waLink(msg);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+  var o=find($("plan").value),amt=Math.round(cost(o));
+  S.ref=mkRef(ph);
+  S.link="upi://pay?pa="+encodeURIComponent(UPI_ID)+"&pn="+encodeURIComponent(UPI_NAME)+"&am="+amt+".00&cu=INR&tn="+encodeURIComponent(S.ref);
+  $("payAmt").textContent=inr(amt);$("payPlan").textContent=o.label+" ("+o.d+")";
+  $("refA").textContent=S.ref;$("upiId").textContent=UPI_ID;$("upiBtn").href=S.link;
+  var q=$("qr");q.textContent="";
+  if(window.QRCode){try{new QRCode(q,{text:S.link,width:176,height:176,colorDark:"#0b0f14",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});$("qrWrap").hidden=false}catch(e){$("qrWrap").hidden=true}}else{$("qrWrap").hidden=true}
+  step(1);
+}
+function confetti(){
+  var p=$("pass"),cols=["#34e8d2","#ff5a1f","#ff8a3d","#f4f7fa"];
+  for(var i=0;i<26;i++){
+    var c=el("span","cf");c.style.left=(10+Math.random()*80)+"%";c.style.background=cols[i%4];
+    c.style.setProperty("--dx",(Math.random()*160-80)+"px");c.style.setProperty("--dy",(Math.random()*200+40)+"px");c.style.setProperty("--r",(Math.random()*540-270)+"deg");
+    p.appendChild(c);(function(x){setTimeout(function(){x.remove()},1700)})(c);
+  }
+}
+function paid(){
+  var o=find($("plan").value),n=$("name").value.trim(),ph=$("phone").value.trim(),amt=inr(cost(o));
+  $("pName").textContent=n;$("pPlan").textContent=o.label+" ("+o.d+")";$("pAmt").textContent=amt;$("pRef").textContent=S.ref;$("pPhone").textContent=ph;
+  $("pTime").textContent=new Date().toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"});
+  $("sendShot").href=waLink("Hi Caliburn Club, I paid "+amt+" by UPI.\nName: "+n+"\nPhone: "+ph+"\nPlan: "+o.label+" ("+o.d+")\nReference: "+S.ref+"\nStatus: "+(isNew()?"New member":"Existing member renewing")+"\nI will attach my payment screenshot.");
+  step(2);confetti();
+}
+
+/* events */
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+  tab=t.dataset.t;document.querySelectorAll(".tab").forEach(function(x){x.setAttribute("aria-selected",x===t?"true":"false")});renderPlans();
+})});
+$("planList").addEventListener("click",function(ev){var b=ev.target.closest("button[data-k]");if(b)openSheet(b.dataset.k)});
+$("sheet").addEventListener("click",function(ev){if(ev.target.closest("[data-close]"))closeSheet()});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!$("sheet").hidden)closeSheet()});
+$("plan").addEventListener("change",summary);
+document.querySelectorAll("input[name=mem]").forEach(function(r){r.addEventListener("change",summary)});
+$("toPay").addEventListener("click",toPay);
+$("back").addEventListener("click",function(){step(0)});
+$("paid").addEventListener("click",paid);
+$("copyUpi").addEventListener("click",function(){
+  var b=$("copyUpi");
+  function done(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1600)}
+  try{navigator.clipboard.writeText(UPI_ID).then(done,function(){b.textContent="Select and copy"})}catch(e){b.textContent="Select and copy"}
 });
+$("wa").href=waLink("Hi Caliburn Club, I have a question.");
+$("tourLink").href=waLink("Hi Caliburn Club, can you send me a video walkthrough of the club?");
+
+renderAll();tick();setInterval(tick,1000);reveal(document);
 </script>
 </body>
 </html>
