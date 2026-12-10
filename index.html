@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Caliburn Club | Premium Gym in Vyttila, Kochi</title>
+<meta name="claude:search" content="Website for Caliburn Club, a premium gym in Vyttila, Kochi. Shows launch prices with a countdown to a real end date, gym and couple memberships, personal, semi-private and group training, location and a join form with online payment links. Dark chrome and ember look, like a boutique fitness studio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:ital,wght@0,800;0,900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#16151a;--panel:#1f1e25;--line:#34323d;--chrome:#e4e7ec;--mute:#a4a2b0;--ember:#ff5a1f;--ember-d:#d94410;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16151a;--chrome:#e4e7ec}}
+:root[data-theme="dark"]{--bg:#16151a}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--chrome);font:400 17px/1.6 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-style:italic;font-weight:900;margin:0;line-height:.95;letter-spacing:.01em}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(38px,6vw,60px);margin-bottom:20px}
+p{max-width:62ch;margin:0 0 14px;color:var(--mute)}
+.btn{display:inline-block;background:var(--ember);color:#fff;font:700 17px Manrope,sans-serif;padding:14px 28px;border:0;border-radius:3px;cursor:pointer;text-decoration:none;transform:skewX(-8deg)}
+.btn:hover{background:var(--ember-d)}
+.btn.alt{background:transparent;border:2px solid var(--ember);color:var(--ember)}
+.btn.sm{padding:11px 20px;font-size:15px}
+:focus-visible{outline:3px solid var(--chrome);outline-offset:3px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+nav b{font:italic 900 26px "Big Shoulders Display",Impact,sans-serif;letter-spacing:.04em}
+.links{display:flex;gap:20px;align-items:center}.links a{text-decoration:none;font-size:15px;font-weight:500}
+nav a.j{font-weight:700;color:var(--ember)}
+@media (max-width:560px){.links{gap:12px}.links a{font-size:14px}nav b{font-size:22px}}
+.banner{background:var(--ember);color:#fff;font-weight:700;text-align:center;padding:10px 16px;font-size:15px}
+.hero{padding:50px 0 80px;border:0}
+.hero h1{font-size:clamp(92px,23vw,250px);background:linear-gradient(180deg,#fff 10%,#9aa0ab 48%,#f1f3f6 52%,#6d7280 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}
+.hero h1 i{font-style:inherit;-webkit-text-fill-color:var(--ember);color:var(--ember)}
+.bar{height:10px;max-width:520px;margin:10px 0 26px;background:linear-gradient(90deg,var(--ember) 0 14%,transparent 14% 18%,var(--chrome) 18% 82%,transparent 82% 86%,var(--ember) 86%)}
+.hero p{font-size:21px;color:var(--chrome)}
+.clock{display:flex;gap:10px;margin:10px 0 24px;flex-wrap:wrap}
+.clock div{background:var(--panel);border:1px solid var(--line);padding:10px 14px;min-width:72px;text-align:center}
+.clock b{display:block;font:italic 900 36px "Big Shoulders Display",Impact,sans-serif}
+.clock span{font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:24px}
+.cell{background:var(--panel);border-left:4px solid var(--ember);padding:20px 22px}
+.cell h3{font-size:30px;margin-bottom:8px}
+.cell p{margin:0;font-size:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tab{font:700 16px Manrope,sans-serif;padding:11px 20px;background:var(--panel);color:var(--chrome);border:1px solid var(--line);cursor:pointer;border-radius:3px}
+.tab[aria-selected=true]{background:var(--ember);border-color:var(--ember);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.plan{background:var(--panel);padding:24px;border:1px solid var(--line);display:flex;flex-direction:column}
+.plan h3{font-size:34px}
+.plan small{color:var(--mute)}
+.price{font:italic 900 42px "Big Shoulders Display",Impact,sans-serif;margin:14px 0 2px}
+.price s{color:var(--mute);font-size:24px;font-weight:800;margin-right:8px}
+.save{color:var(--ember);font-weight:700;font-size:15px}
+.plan .full{margin:12px 0;color:var(--chrome);font-size:15px}
+.plan .btn{margin-top:auto;align-self:flex-start}
+form{background:var(--panel);padding:28px;border:1px solid var(--line);max-width:640px}
+label,legend{display:block;font-weight:700;margin:16px 0 6px}
+fieldset{border:0;padding:0;margin:0}
+input[type=text],input[type=tel],select{width:100%;padding:13px;background:var(--bg);color:var(--chrome);border:1px solid var(--line);border-radius:3px;font:inherit}
+.radio{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:400;color:var(--chrome)}
+.radio input{margin-top:6px;accent-color:var(--ember)}
+.sum{margin:20px 0;padding:14px;border:1px dashed var(--ember);color:var(--chrome)}
+.err{color:#ff8a6b;min-height:1.4em;margin:8px 0}
+.acts{display:flex;gap:14px;flex-wrap:wrap}
+details{border-top:1px solid var(--line);padding:16px 0;max-width:720px}summary{cursor:pointer;font-weight:700}details p{margin:10px 0 0}
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ember);color:#fff;font-weight:700;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.45);z-index:20}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="banner" id="banner"></div>
+<div class="wrap">
+<nav><b>CALIBURN</b><div class="links"><a href="#plans">Plans</a><a href="#inside">The club</a><a href="#faq">FAQ</a><a class="j" href="#join">Join</a></div></nav>
+<header class="hero">
+<h1>Cali<i>burn</i></h1>
+<div class="bar" aria-hidden="true"></div>
+<p>An exclusive training club for people who show up and put in the work. Burn calories. Build the rest.</p>
+<div id="clockWrap">
+<p style="margin:0;color:var(--chrome);font-weight:700" id="clockLabel"></p>
+<div class="clock" id="clock" role="timer" aria-live="off"></div>
+</div>
+<a class="btn" href="#plans">See plans and prices</a>
+</header>
+</div>
+
+<section id="offers"><div class="wrap">
+<h2>Offers</h2>
+<div class="grid" id="offerList"></div>
+</div></section>
+
+<section id="plans"><div class="wrap">
+<h2>Plans and pricing</h2>
+<p>Pick a plan, pay online and walk in ready to train. Prices are in rupees.</p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" data-t="gym" aria-selected="true">Gym</button>
+<button class="tab" role="tab" data-t="couple" aria-selected="false">Couple</button>
+<button class="tab" role="tab" data-t="train" aria-selected="false">Training and family</button>
+</div>
+<div class="plans" id="planList"></div>
+</div></section>
+
+<section id="inside"><div class="wrap">
+<h2>The club</h2>
+<p>About 2,000 sq ft on the first floor, laid out so you spend your time training, not waiting. Every muscle group has more than one machine to work on when one is busy.</p>
+<div class="grid">
+<div class="cell"><h3>Cardio</h3><p>Treadmills, spin bike and rower.</p></div>
+<div class="cell"><h3>Strength</h3><p>Pec fly, lat pulldown, leg press, hack squat, leg extension and leg curl.</p></div>
+<div class="cell"><h3>Free weights</h3><p>Smith machine and squat rack.</p></div>
+<div class="cell"><h3>Functional</h3><p>Functional trainer and a warm-up area.</p></div>
+<div class="cell"><h3>Two sessions daily</h3><p>5:30 AM to 11 AM and 4:30 PM to 10 PM.</p></div>
+<div class="cell"><h3>Comfort</h3><p>Changing rooms, toilets and bike parking at the building.</p></div>
+</div>
+<div class="cell" style="margin-top:18px">
+<h3>Find us</h3>
+<p>First floor, Tokach Crossroad, Janada Road, Vyttila, Kochi.</p>
+<p style="margin:10px 0 0"><a href="https://www.google.com/maps/search/?api=1&query=Tokach+Crossroad+Janada+Road+Vyttila+Kochi" target="_blank" rel="noopener" style="color:var(--ember);font-weight:700">Open in Google Maps</a></p>
+</div>
+<p style="margin-top:18px">Want to see the club before you pay? <a href="#" id="tourLink" target="_blank" rel="noopener" style="color:var(--ember);font-weight:700">Ask us for a video walkthrough on WhatsApp.</a></p>
+</div></section>
+
+<section id="join"><div class="wrap">
+<h2>Join Caliburn</h2>
+<p>Choose your plan, then pay online or send your request on WhatsApp.</p>
+<form id="joinForm" novalidate>
+<label for="name">Full name</label>
+<input id="name" type="text" autocomplete="name" required>
+<label for="phone">Phone number</label>
+<input id="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+<label for="plan">Plan</label>
+<select id="plan"></select>
+<fieldset>
+<legend>Your status</legend>
+<label class="radio"><input type="radio" name="mem" value="new" checked> New to Caliburn Club</label>
+<label class="radio"><input type="radio" name="mem" value="old"> Existing member renewing</label>
+</fieldset>
+<div class="sum" id="sum" aria-live="polite"></div>
+<div class="err" id="err" role="alert"></div>
+<div class="acts">
+<a class="btn" id="payNow" href="#" target="_blank" rel="noopener" hidden>Pay now</a>
+<button class="btn alt" type="submit">Send request on WhatsApp</button>
+</div>
+</form>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2>Questions</h2>
+<details><summary>What does the launch price include?</summary><p>Every gym and couple plan is 15% off until the date on the countdown. After that date the page shows the regular prices.</p></details>
+<details><summary>What do new members get?</summary><p>A free fitness assessment and one intro session with a trainer.</p></details>
+<details><summary>What do existing members get?</summary><p>Renew before your plan ends and get 7 extra days on quarterly, half-yearly and yearly plans, on top of the listed price.</p></details>
+<details><summary>What does pay in full mean?</summary><p>Pay for the whole plan at once and get a lower price on quarterly, half-yearly and yearly plans.</p></details>
+<details><summary>Can I see the club first?</summary><p>Yes. Walk in during opening hours, or ask for a video walkthrough on WhatsApp.</p></details>
+<details><summary>When are you open?</summary><p>5:30 AM to 11 AM and 4:30 PM to 10 PM, every day.</p></details>
+<details><summary>Is there parking?</summary><p>Yes, there is bike parking at the building.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+<b>Caliburn Club</b><br>
+First floor, Tokach Crossroad, Janada Road, Vyttila, Kochi<br>
+Open daily, 5:30 AM to 11 AM and 4:30 PM to 10 PM
+</div></footer>
+
+<a class="wa" id="wa" href="#join" target="_blank" rel="noopener" aria-label="Chat with Caliburn Club on WhatsApp">WhatsApp us</a>
+
+<script>
+/* ===== EDIT HERE ===== */
+var END=new Date("2026-12-31T23:59:59+05:30").getTime(); /* real end of launch price; after this the page shows regular prices */
+var WHATSAPP="919778339680";                              /* country code + number, no + or spaces */
+var PAY={};   /* online payment links by plan key, e.g. {"gym-q":"https://rzp.io/l/xxxx","gym-q-full":"https://rzp.io/l/yyyy"} */
+var FESTIVE={on:false,title:"Festive offer",text:"Add your festive offer details here."}; /* set on:true when a festive offer is running */
+var COUPLE_X=1.7;  /* couple plan price = single price x this */
+/* k=key, r=regular price, p=launch price, f=launch price if paid in full, fr=regular price if paid in full */
+var GYM=[
+ {k:"m",n:"Monthly",d:"1 month",r:2646,p:2249},
+ {k:"q",n:"Quarterly",d:"3 months",r:5881,p:4999,f:4499,fr:5293},
+ {k:"h",n:"Half-yearly",d:"6 months",r:9411,p:7999,f:7499,fr:8823},
+ {k:"y",n:"Yearly",d:"12 months",r:15293,p:12999,f:11999,fr:14117}
+];
+var TRAIN=[
+ {n:"Personal training",t:"One trainer, one member, a plan built around your goal."},
+ {n:"Couple PT",t:"Train together with one trainer and one shared plan."},
+ {n:"Semi-private training",t:"Two to four people share a trainer, so coaching costs less per person."},
+ {n:"Group sessions",t:"Small-batch sessions with limited seats."},
+ {n:"Family package",t:"Three or more family members on one plan."}
+];
+/* ===================== */
+
+function live(){return Date.now()<END}
+function inr(n){return "\u20B9"+Math.round(n).toLocaleString("en-IN")}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var OPTS=[];
+function addOpts(g,label,list,mult){
+  list.forEach(function(x){
+    function mk(price,reg,suffix,k){
+      var p=mult?Math.round(price*mult):price;
+      var r=mult?Math.ceil(p/0.85):reg;
+      OPTS.push({key:g+"-"+k,g:g,label:label+" \u00B7 "+x.n+suffix,d:x.d,n:x.n,p:p,r:r});
+    }
+    mk(x.p,x.r,"",x.k);
+    if(x.f){mk(x.f,x.fr,", pay in full",x.k+"-full")}
+  });
+}
+addOpts("gym","Gym",GYM,0);
+addOpts("couple","Couple",GYM,COUPLE_X);
+function find(k){for(var i=0;i<OPTS.length;i++){if(OPTS[i].key===k)return OPTS[i]}}
+function cost(o){return live()?o.p:o.r}
+
+function waLink(t){return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t)}
+var tab="gym";
+function renderPlans(){
+  var box=document.getElementById("planList");box.textContent="";
+  if(tab==="train"){
+    TRAIN.forEach(function(x){
+      var c=el("div","plan");c.appendChild(el("h3",0,x.n));
+      var p=el("p",0,x.t);p.style.margin="12px 0 16px";c.appendChild(p);
+      var a=el("a","btn sm","Get price on WhatsApp");a.href=waLink("Hi Caliburn Club, I want the price for: "+x.n);a.target="_blank";a.rel="noopener";c.appendChild(a);box.appendChild(c);
+    });
+    return;
+  }
+  GYM.forEach(function(x){
+    var o=find(tab+"-"+x.k),of=x.f?find(tab+"-"+x.k+"-full"):null;
+    var c=el("div","plan");c.appendChild(el("h3",0,x.n));c.appendChild(el("small",0,x.d+(tab==="couple"?" \u00B7 for two":"")));
+    var pr=el("div","price");
+    if(live()){pr.appendChild(el("s",0,inr(o.r)))}
+    pr.appendChild(document.createTextNode(inr(cost(o))));c.appendChild(pr);
+    if(live()){c.appendChild(el("div","save","Save "+inr(o.r-o.p)+" \u00B7 "+Math.round(100*(o.r-o.p)/o.r)+"% off"))}
+    if(of){c.appendChild(el("div","full","Pay in full: "+inr(cost(of))))}else{c.appendChild(el("div","full","\u00A0"))}
+    var b=el("button","btn sm","Choose plan");b.type="button";b.dataset.k=o.key;c.appendChild(b);box.appendChild(c);
+  });
+}
+function renderSelect(){
+  var s=document.getElementById("plan"),cur=s.value;s.textContent="";
+  OPTS.forEach(function(o){var op=el("option",0,o.label+" ("+o.d+") "+inr(cost(o)));op.value=o.key;s.appendChild(op)});
+  if(cur&&find(cur))s.value=cur;
+}
+function isNew(){return document.querySelector('input[name=mem]:checked').value==="new"}
+function perk(){return isNew()?"Includes a free fitness assessment and one intro session with a trainer.":"Renew before your plan ends to get 7 extra days on quarterly or longer plans."}
+function summary(){
+  var o=find(document.getElementById("plan").value);
+  document.getElementById("sum").textContent=o.label+": "+inr(cost(o))+(live()?" (launch price, regular "+inr(o.r)+"). ":". ")+perk();
+  var pay=PAY[o.key],a=document.getElementById("payNow");
+  if(pay&&/^https:\/\//.test(pay)){a.href=pay;a.hidden=false}else{a.hidden=true}
+}
+function renderOffers(){
+  var b=document.getElementById("offerList");b.textContent="";
+  var L=[];
+  if(live())L.push(["Launch price","15% off every gym and couple plan until the countdown ends."]);
+  L.push(["New members","A free fitness assessment and one intro session with a trainer."]);
+  L.push(["Existing members","Renew before your plan ends and get 7 extra days on quarterly, half-yearly and yearly plans."]);
+  if(FESTIVE.on)L.push([FESTIVE.title,FESTIVE.text]);
+  L.forEach(function(x){var c=el("div","cell");c.appendChild(el("h3",0,x[0]));c.appendChild(el("p",0,x[1]));b.appendChild(c)});
+}
+var dateStr=new Date(END).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kolkata"});
+var wasLive=live();
+function tick(){
+  var t=END-Date.now();
+  if(wasLive&&t<=0){wasLive=false;renderAll()}
+  var wrap=document.getElementById("clockWrap"),ban=document.getElementById("banner");
+  if(t<=0){wrap.hidden=true;ban.hidden=true;return}
+  wrap.hidden=false;ban.hidden=false;
+  var d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
+  var c=document.getElementById("clock");c.textContent="";
+  [[d,"days"],[h,"hours"],[m,"minutes"],[s,"seconds"]].forEach(function(x){var v=el("div");v.appendChild(el("b",0,String(x[0]).padStart(2,"0")));v.appendChild(el("span",0,x[1]));c.appendChild(v)});
+  document.getElementById("clockLabel").textContent="Launch price ends "+dateStr;
+  ban.textContent="Launch price: 15% off all plans until "+dateStr;
+}
+function renderAll(){renderPlans();renderSelect();renderOffers();summary()}
+renderAll();tick();setInterval(tick,1000);
+
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+  tab=t.dataset.t;document.querySelectorAll(".tab").forEach(function(x){x.setAttribute("aria-selected",x===t?"true":"false")});renderPlans();
+})});
+document.getElementById("planList").addEventListener("click",function(ev){
+  var b=ev.target.closest("button[data-k]");if(!b)return;
+  document.getElementById("plan").value=b.dataset.k;summary();
+  document.getElementById("join").scrollIntoView();
+});
+document.getElementById("plan").addEventListener("change",summary);
+document.querySelectorAll("input[name=mem]").forEach(function(r){r.addEventListener("change",summary)});
+document.getElementById("wa").href=waLink("Hi Caliburn Club, I have a question.");
+document.getElementById("tourLink").href=waLink("Hi Caliburn Club, can you send me a video walkthrough of the club?");
+document.getElementById("joinForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var n=document.getElementById("name").value.trim(),ph=document.getElementById("phone").value.trim(),err=document.getElementById("err");
+  if(n.length<2){err.textContent="Enter your full name.";return}
+  if(ph.replace(/\D/g,"").length<10){err.textContent="Enter a valid 10-digit phone number.";return}
+  err.textContent="";
+  var o=find(document.getElementById("plan").value);
+  var msg="Hi Caliburn Club, I want to join.\nName: "+n+"\nPhone: "+ph+"\nPlan: "+o.label+" ("+o.d+")\nPrice: "+inr(cost(o))+"\nStatus: "+(isNew()?"New member":"Existing member renewing");
+  var a=document.createElement("a");a.href=waLink(msg);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+});
+</script>
+</body>
+</html>
